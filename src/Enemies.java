@@ -6,6 +6,7 @@ public class Enemies extends Characters{
     private int damage, x,y,w,h;
     private int attackSpeed;
     private ImageIcon pic, movePic;
+    private Weapons weapons;
 
 
     public Enemies(){
@@ -40,7 +41,7 @@ public class Enemies extends Characters{
         h=50;
     }
        
-    public Enemies(int damage, int attackSpeed, ImageIcon pic, int xv, int yv, int wv, int hv) {
+    public Enemies(int damage, int attackSpeed, ImageIcon pic, int xv, int yv, int wv, int hv, Weapons weap) {
         this.damage = damage;
         this.attackSpeed = attackSpeed;
         this.pic = pic;
@@ -48,6 +49,7 @@ public class Enemies extends Characters{
         y=yv;
         w=wv;
         h=hv;
+        weapons = weap;
         System.out.println("weapon created at " + x + " " + y + " weapon name: " + this.toString());
     }
 
@@ -114,8 +116,7 @@ public class Enemies extends Characters{
     public void setPic(ImageIcon pic) {
         this.pic = pic;
     }  
-
-   
+     
 
 }
     // Removed extra closing brace

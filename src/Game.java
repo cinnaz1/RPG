@@ -39,7 +39,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
     }
         level="start";
         //only if you want to have one selected init
-		mainChar = displayChars.get(0);
+		//mainChar = displayChars.get(0);
 		rangedAttack = new ArrayList<Weapons>();
 
 	}
@@ -55,6 +55,10 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
     public ArrayList<Characters> setupChars() {
         ArrayList<Characters> temp = new ArrayList<>();
         // Initialize characters here
+        Characters snoopy = new snoopy(25, 25);
+        Characters chef = new chef(25 , 25);
+        temp.add(snoopy);
+        temp.add(chef);
         return temp;  
     }
     public void setupGame() {
@@ -76,17 +80,19 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
           }
         }
 
-        public void paint(Graphics g){
-          Graphics2D  twoDgraph= (Graphics2D)g;
-        if(back==null)
-          back = (BufferedImage)(createImage(getWidth(), getHeight()));
+         public  void paint(Graphics g){
+	  
+		  Graphics2D  twoDgraph= (Graphics2D)g;
+		
+		if(back==null)
+		   back = (BufferedImage)(createImage(getWidth(),getHeight()));
 
-        Graphics g2d = back.createGraphics();
 
-
-        g2d.clearRect(0, 0, getSize().getWidth(), getSize().getHeight());
-        //start coding here
-
+		Graphics g2d = back.createGraphics();
+	
+		
+		g2d.clearRect(200,150,getSize().width, getSize().height);
+		//start coding here
         switch(level){
           case "start":
               drawStart(g2d);
@@ -98,12 +104,14 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
         }
 
         //do not delete this line, it draws everythign above
-        int y;
-        twoDgraph.drawImage(back,op;op; null, x;x;0 y;y;0);
+	//do not delte this line of code, it draws everything above
+		twoDgraph.drawImage(back, null, 0, 0);
+		
+		
 
  
         }
-        private void drawStart(Graphics2D g2d){
+        private void drawStart(Graphics g2d){
           System.out.println("Drawing start");
           g2d.setColor(Color.WHITE);
           for(Characters c : (displayChars)) {
@@ -112,12 +120,12 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
               //g2d.drawString("Range:" + c.getRange(), c.getX(), c.getY() - 10);
           }
         }
-        private void drawStats(Graphics2D g2d){
+        private void drawStats(Graphics g2d){
           mainChar.drawChar(g2d);
           g2d.setColor(Color.WHITE);
           g2d.drawString("Range:" + mainChar.getRange(), 100, 100);
           g2d.drawString("Health:" + mainChar.getHealth(), 100, 120);
-          g2d.drawString("Damage:" + mainChar.getDamage(), 100, 140);
+          g2d.drawString("Damage:" + mainChar.getRange(), 100, 140);
           g2d.drawString("Speed:" + mainChar.getSpeed(), 100, 160);
         }
     
@@ -140,7 +148,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
         // TODO Auto-generated method stub
         //throw new UnsupportedOperationException("Unimplemented method 'mouseClicked'");
       
-        mainChar=//whichever character is clicked on displayChars.get(i);
+        //mainChar=//whichever character is clicked on displayChars.get(i);
         level="stats";
 
       }

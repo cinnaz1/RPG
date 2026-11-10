@@ -11,7 +11,6 @@ public class Main extends JFrame{
 
 		Game play = new Game();
 		((Component) play).setFocusable(true);
-		
 		Color RoyalBlue = new Color(7,0,51);
 		
 		
