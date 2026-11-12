@@ -17,21 +17,21 @@ public class Characters {
 
         x=0;
         y=0;
-        w=0;
-        h=0;
-        pic= new ImageIcon("pic.jpg");
+        w=150;
+        h=250;
+        pic= new ImageIcon("bin\\\\Warrior.JPG");
         range=10;
         attack=12;
         health=20;
         defense=75;
         speed=100;
-        pic=new ImageIcon("scr/Images/Character.png");
+        pic= pic;
         
     }
 
 
     public void drawChar1(Graphics g2d) {
-        g2d.drawImage(pic.getImage(), x, y, w, h, null);
+        g2d.drawImage(pic.getImage(), x, y, w, h,null);
     }
 
 
@@ -47,36 +47,42 @@ public class Characters {
         this.health = health;
         this.defense = defense;
         this.speed = speed;
-        this.weapon = null;
+        this.weapon = new Tank();
           x=0;
         y=200;
-        w=50;
-        h=50;
+        w=150;
+        h=250;
     }
     public Characters(int x, int y,ImageIcon pic, int range, int attack, int health, int defense, int speed, Weapons weapon) {
         this.x = x;
         this.y = y;
-        this.w = 50;
-        this.h = 50;
+        this.w = 250;
+        this.h = 150;
         this.pic = pic;
         this.range = range;
         this.attack = attack;
         this.health = health;
         this.defense = defense;
         this.speed = speed;
-        this.weapon = weapon;
+        this.weapon = new Weapons(10, 5, new ImageIcon("bin\\chocolatecakie.png"));
+    }
+        public Characters(int x, int y,ImageIcon pic, int health, Weapons weapon) {
+        this.x = x;
+        this.y = y;
+        this.w = 250;
+        this.h = 150;
+        this.pic = pic;
+        this.range = 5;
+        this.attack = 12;
+        this.health = health;
+        this.defense = 16;
+        this.speed = 40;
+        this.weapon = new Weapons(10, 5, new ImageIcon("bin\\chocolatecakie.png"));
     }
 
-    public Characters(Object mainCharImage) {
-        //TODO Auto-generated constructor stub
-    }
-
-    public Characters(int x2, int y2, ImageIcon imageIcon, Object object, Object object2, int i, int j) {
-        //TODO Auto-generated constructor stub
-    }
 
     public void drawChar(Graphics g2d){
-        g2d.drawImage(pic.getImage(), x, y, w, h, null);
+        g2d.drawImage(pic.getImage(), x, y, w, h,null);
         g2d.drawImage(weapon.getPic().getImage(), weapon.getX(), weapon.getY(), weapon.getW(), weapon.getH(), null);
         System.out.println("drawing weapon at " + weapon.getX() + " " + weapon.getY() + "weapon name: " + weapon.toString());
     }

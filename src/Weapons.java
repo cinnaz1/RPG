@@ -12,7 +12,7 @@ public class Weapons{
     public Weapons(){
         damage = 0;
         attackSpeed = 0;
-        pic= new ImageIcon("pic.jpg");
+        pic= new ImageIcon("bin\\chocolatecakie.png");
         x=0;
         y=0;
         w=50;
@@ -36,7 +36,7 @@ public class Weapons{
     public Weapons(int damage, int attackSpeed, ImageIcon pic, int xv, int yv) {
         this.damage = damage;
         this.attackSpeed = attackSpeed;
-        this.pic = pic;
+        this.pic = new ImageIcon("bin\\chocolatecakie.png");
         x=xv;
         y=yv;
         w=50;

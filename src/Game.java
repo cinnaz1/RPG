@@ -55,10 +55,12 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
     public ArrayList<Characters> setupChars() {
         ArrayList<Characters> temp = new ArrayList<>();
         // Initialize characters here
-        Characters snoopy = new snoopy(25, 25);
+        Characters snoopy = new snoopy(50, 50);
         Characters chef = new chef(25 , 25);
+        Characters hayden = new Hayden(25, 25);
         temp.add(snoopy);
         temp.add(chef);
+        temp.add(hayden);
         return temp;  
     }
     public void setupGame() {

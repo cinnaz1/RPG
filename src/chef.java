@@ -12,7 +12,7 @@ public class chef extends Characters {
     }
 
     public chef(int x , int y) {
-        super(x,y,new ImageIcon("bin\\chef.JPG") , 50, 100, 150, 500, 25, null);
+        super(x,y,new ImageIcon("bin\\chef.JPG") , 50, 100, 150, 500, 25, new pizza(x,y));
     }
 
     public String toString(){
