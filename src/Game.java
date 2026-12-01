@@ -6,6 +6,10 @@ import java.util.ArrayList;
 import java.util.Queue;
 import java.util.LinkedList;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Scanner;
 
 
 public class Game extends JPanel  implements Runnable, KeyListener, MouseListener, MouseMotionListener{
@@ -21,7 +25,8 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
     private Characters mainChar;
     private ArrayList<Weapons> rangedAttack;
     private Queue<Enemies> enemyQueue;
-
+    private Backgrounds background;
+    private File saveFile;
    
     public Game() {
        
@@ -31,18 +36,39 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
         this.addKeyListener(this);
         this.addMouseListener(this);
         this.addMouseMotionListener(this);
+        saveFile = new File("save.txt");
         new Thread(this).start();
 		    displayChars = setupChars();
         enemyQueue=setEs();
         for(Characters c : (displayChars)) {
 			System.out.println(c.toString());
-    }
+        }
+        //background = new Backgrounds();
         level="start";
         //only if you want to have one selected init
 		//mainChar = displayChars.get(0);
 		rangedAttack = new ArrayList<Weapons>();
 
 	}
+
+public void createFile(){
+  try{
+      if(saveFile.createNewFile());
+      System.out.println("Save file created successfully.");
+  
+      
+
+  }
+  catch(IOException e){
+    System.out.println("Error creating save file: ");
+    e.printStackTrace();
+
+
+  }
+
+  
+}
+
 	public Queue<Enemies> setEs(){
 		Queue<Enemies> temp = new LinkedList<>();
 		// Initialize enemies here
@@ -58,9 +84,11 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
         Characters snoopy = new snoopy(50, 50);
         Characters chef = new chef(25 , 25);
         Characters hayden = new Hayden(25, 25);
+        Characters gus = new Gus(25, 25);
         temp.add(snoopy);
         temp.add(chef);
         temp.add(hayden);
+        temp.add(gus);
         return temp;  
     }
     public void setupGame() {
@@ -93,7 +121,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
 		Graphics g2d = back.createGraphics();
 	
 		
-		g2d.clearRect(200,150,getSize().width, getSize().height);
+		g2d.clearRect(0,0,getSize().width, getSize().height);
 		//start coding here
         switch(level){
           case "start":
@@ -108,12 +136,12 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
         //do not delete this line, it draws everythign above
 	//do not delte this line of code, it draws everything above
 		twoDgraph.drawImage(back, null, 0, 0);
-		
-		
 
  
         }
         private void drawStart(Graphics g2d){
+                  g2d.drawImage(new ImageIcon("src\\Background.JPG").getImage(), 0, 0, getWidth(), getHeight(), this);
+
           System.out.println("Drawing start");
           g2d.setColor(Color.WHITE);
           for(Characters c : (displayChars)) {
@@ -129,6 +157,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
           g2d.drawString("Health:" + mainChar.getHealth(), 100, 120);
           g2d.drawString("Damage:" + mainChar.getRange(), 100, 140);
           g2d.drawString("Speed:" + mainChar.getSpeed(), 100, 160);
+          mainChar.move();
         }
     
       @Override
@@ -150,10 +179,11 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
         // TODO Auto-generated method stub
         //throw new UnsupportedOperationException("Unimplemented method 'mouseClicked'");
       
-        //mainChar=//whichever character is clicked on displayChars.get(i);
+        mainChar=displayChars.get(0);
         level="stats";
 
       }
+    
 
 
       @Override
@@ -202,6 +232,12 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
       public void keyReleased(KeyEvent e) {
         // TODO Auto-generated method stub
         //throw new UnsupportedOperationException("Unimplemented method 'keyReleased'");
+        if (e.getKeyCode() == KeyEvent.VK_A){
+          mainChar.setLeft(true);
+        }
+        if(e.getKeyCode() == KeyEvent.VK_D){
+          mainChar.setLeft(false);
+        }
+       
       }
-   
 }

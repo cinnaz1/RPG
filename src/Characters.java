@@ -10,6 +10,7 @@ public class Characters {
     private ImageIcon pic;
     private Weapons weapon;
     private ArrayList <Weapons> weapons = new ArrayList<Weapons>();
+    private boolean left;
    
 
    
@@ -26,6 +27,7 @@ public class Characters {
         defense=75;
         speed=100;
         pic= pic;
+        left=true;
         
     }
 
@@ -172,7 +174,17 @@ public class Characters {
         this.speed = speed;
     }
 
+    public void move(){
+
+        if(left)
+            x-=1;
+        else
+            x+=1;
+    }
    
+    public void setLeft(boolean left) {
+        this.left = left;
+    }
 
     public Weapons getWeapon() {
         // TODO Auto-generated method stub
