@@ -1,0 +1,2 @@
+Some data to write
+game not won

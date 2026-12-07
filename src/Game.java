@@ -27,6 +27,8 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
     private Queue<Enemies> enemyQueue;
     private Backgrounds background;
     private File saveFile;
+    private boolean win;
+
    
     public Game() {
        
@@ -47,11 +49,12 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
         level="start";
         //only if you want to have one selected init
 		//mainChar = displayChars.get(0);
+    win=false;
 		rangedAttack = new ArrayList<Weapons>();
 
 	}
 
-public void createFile(){
+public void createSaveFile(){
   try{
       if(saveFile.createNewFile());
       System.out.println("Save file created successfully.");
@@ -65,8 +68,38 @@ public void createFile(){
 
 
   }
-
+ 
   
+}
+
+public void readSaveFile(){
+  try{
+      Scanner scanner = new Scanner(saveFile);
+      while(scanner.hasNextLine()){
+        String line = scanner.nextLine();
+        System.out.println(line);
+      }
+      scanner.close(); 
+  }
+  catch(IOException e){
+    System.out.println("Error reading save file: ");
+    e.printStackTrace();
+  }
+}
+public void writetoSaveFile(){
+  try{
+    FileWriter writer = new FileWriter(saveFile);
+    writer.write("Some data to write\n");
+    if(!win){
+      writer.write("game not won");
+    }
+    writer.close();
+    System.out.println("File Written");
+  }
+  catch(IOException e){
+    System.out.println("Error writing to save file: ");
+    e.printStackTrace();
+  }
 }
 
 	public Queue<Enemies> setEs(){
