@@ -115,9 +115,9 @@ public void writetoSaveFile(){
         ArrayList<Characters> temp = new ArrayList<>();
         // Initialize characters here
         Characters snoopy = new snoopy(50, 50);
-        Characters chef = new chef(25 , 25);
-        Characters hayden = new Hayden(25, 25);
-        Characters gus = new Gus(25, 25);
+        Characters chef = new chef(225 , 25);
+        Characters hayden = new Hayden(325, 25);
+        Characters gus = new Gus(425, 25);
         temp.add(snoopy);
         temp.add(chef);
         temp.add(hayden);
@@ -156,6 +156,8 @@ public void writetoSaveFile(){
 		
 		g2d.clearRect(0,0,getSize().width, getSize().height);
 		//start coding here
+                      g2d.drawImage(new ImageIcon("src\\Background.JPG").getImage(), 0, 0, getWidth(), getHeight(), this);
+
         switch(level){
           case "start":
               drawStart(g2d);
@@ -184,6 +186,7 @@ public void writetoSaveFile(){
           }
         }
         private void drawStats(Graphics g2d){
+          
           mainChar.drawChar(g2d);
           g2d.setColor(Color.WHITE);
           g2d.drawString("Range:" + mainChar.getRange(), 100, 100);
