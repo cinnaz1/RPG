@@ -79,7 +79,7 @@ public class Characters {
         this.health = health;
         this.defense = 16;
         this.speed = 40;
-        this.weapon = new Weapons(10, 5, new ImageIcon("bin\\chocolatecakie.png"));
+        this.weapon = new Weapons(10, 5, new ImageIcon("bin\\musiicnote.png"));
     }
 
 

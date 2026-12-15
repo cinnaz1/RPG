@@ -11,7 +11,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
 
-
 public class Game extends JPanel  implements Runnable, KeyListener, MouseListener, MouseMotionListener{
    
    
@@ -188,6 +187,11 @@ public void writetoSaveFile(){
         private void drawStats(Graphics g2d){
           
           mainChar.drawChar(g2d);
+          mainChar.drawAllWeapons(g2d);
+          for(Weapons w : mainChar.getWeapons()) {
+            w.setX(w.getX() +5);
+            w.setY(w.getY() +5);
+          }
           g2d.setColor(Color.WHITE);
           g2d.drawString("Range:" + mainChar.getRange(), 100, 100);
           g2d.drawString("Health:" + mainChar.getHealth(), 100, 120);
@@ -260,6 +264,16 @@ public void writetoSaveFile(){
       @Override
       public void keyPressed(KeyEvent e) {
         // TODO Auto-generated method stub
+        if (e.getKeyCode() == KeyEvent.VK_W){
+          chocolatecake shot = new chocolatecake();
+
+          shot.setX(mainChar.getX());
+          shot.setY(mainChar.getY());
+        
+          mainChar.getWeapons().add(shot);
+        }
+
+      
         //throw new UnsupportedOperationException("Unimplemented method 'keyPressed'");
       }
 

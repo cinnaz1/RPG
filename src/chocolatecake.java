@@ -7,5 +7,9 @@ public class chocolatecake extends Ranged {
 
     public chocolatecake(int damage, int attackSpeed, ImageIcon pic) {
         super(damage, attackSpeed, pic);
+    }
+
+    public chocolatecake() {
+        //TODO Auto-generated constructor stub
     }   
 }
