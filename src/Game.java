@@ -114,7 +114,7 @@ public void writetoSaveFile(){
         ArrayList<Characters> temp = new ArrayList<>();
         // Initialize characters here
         Characters snoopy = new snoopy(50, 50);
-        Characters chef = new chef(225 , 25);
+        Characters chef = new chef(800 , 800);
         Characters hayden = new Hayden(325, 25);
         Characters gus = new Gus(425, 25);
         temp.add(snoopy);
@@ -180,18 +180,27 @@ public void writetoSaveFile(){
           g2d.setColor(Color.WHITE);
           for(Characters c : (displayChars)) {
               c.drawChar(g2d);
+              displayChars.get(1).drawChar(g2d);
+              //this will display all of them
+              g2d.drawString("Range:" + c.getRange(), c.getX(), c.getY() - 10);
+          }
+        }
+
+      
+        private void drawStats(Graphics g2d){
+          
+          for(Characters c : (displayChars)) {
+              c.drawChar(g2d);
+              displayChars.get(1).drawChar(g2d);
               //this will display all of them
               //g2d.drawString("Range:" + c.getRange(), c.getX(), c.getY() - 10);
           }
-        }
-        private void drawStats(Graphics g2d){
-          
-          mainChar.drawChar(g2d);
-          mainChar.drawAllWeapons(g2d);
           for(Weapons w : mainChar.getWeapons()) {
             w.setX(w.getX() +5);
             w.setY(w.getY() +5);
           }
+          mainChar.drawAllWeapons(g2d);
+
           g2d.setColor(Color.WHITE);
           g2d.drawString("Range:" + mainChar.getRange(), 100, 100);
           g2d.drawString("Health:" + mainChar.getHealth(), 100, 120);
@@ -265,6 +274,7 @@ public void writetoSaveFile(){
       public void keyPressed(KeyEvent e) {
         // TODO Auto-generated method stub
         if (e.getKeyCode() == KeyEvent.VK_W){
+          System.out.println("W pressed");
           chocolatecake shot = new chocolatecake();
 
           shot.setX(mainChar.getX());
