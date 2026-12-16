@@ -197,7 +197,22 @@ public void writetoSaveFile(){
           }
           for(Weapons w : mainChar.getWeapons()) {
             w.setX(w.getX() +5);
-            w.setY(w.getY() +5);
+           // w.setY(w.getY() +5);
+
+            if(
+              w.getX() < displayChars.get(1).getX() + displayChars.get(1).getW() &&
+               w.getX() + w.getW() > displayChars.get(1).getX() &&
+               w.getY() < displayChars.get(1).getY() + displayChars.get(1).getH() &&
+               w.getY() + w.getH() > displayChars.get(1).getY()
+            ){
+              displayChars.get(1).setHealth(
+                displayChars.get(1).getHealth() - w.getDamage());
+              
+                w.setX(-1000);
+                w.setY(-1000);
+
+
+            }
           }
           mainChar.drawAllWeapons(g2d);
 
@@ -206,6 +221,7 @@ public void writetoSaveFile(){
           g2d.drawString("Health:" + mainChar.getHealth(), 100, 120);
           g2d.drawString("Damage:" + mainChar.getRange(), 100, 140);
           g2d.drawString("Speed:" + mainChar.getSpeed(), 100, 160);
+         g2d.drawString("chef Health:" + displayChars.get(1).getHealth(), 100, 200);
           mainChar.move();
         }
     
@@ -230,6 +246,8 @@ public void writetoSaveFile(){
       
         mainChar=displayChars.get(0);
         level="stats";
+       // displayChars.get(1).setX(getWidth() - displayChars.get(1).getWidth() - 20);
+        //displayChars.get(1).setY(mainChar.getY());
 
       }
     
@@ -274,8 +292,10 @@ public void writetoSaveFile(){
       public void keyPressed(KeyEvent e) {
         // TODO Auto-generated method stub
         if (e.getKeyCode() == KeyEvent.VK_W){
-          System.out.println("W pressed");
+         
           chocolatecake shot = new chocolatecake();
+            mainChar.getX();
+          mainChar.getY();
 
           shot.setX(mainChar.getX());
           shot.setY(mainChar.getY());
