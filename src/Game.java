@@ -11,6 +11,9 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
 
+/**
+ * Game
+ */
 public class Game extends JPanel  implements Runnable, KeyListener, MouseListener, MouseMotionListener{
    
    
@@ -35,6 +38,7 @@ public class Game extends JPanel  implements Runnable, KeyListener, MouseListene
         Player p = new Player();
         //p.playmusic("track02.wav");
         this.addKeyListener(this);
+        this.setFocusable(true);
         this.addMouseListener(this);
         this.addMouseMotionListener(this);
         saveFile = new File("save.txt");
@@ -117,10 +121,12 @@ public void writetoSaveFile(){
         Characters chef = new chef(800 , 800);
         Characters hayden = new Hayden(325, 25);
         Characters gus = new Gus(425, 25);
+        Characters strawberry = new strawberry(525, 25);
         temp.add(snoopy);
         temp.add(chef);
         temp.add(hayden);
         temp.add(gus);
+        temp.add(strawberry);
         return temp;  
     }
     public void setupGame() {
@@ -134,7 +140,7 @@ public void writetoSaveFile(){
         {
             while(true)
             {
-               Thread.currentThread().sleep(5);
+               Thread.currentThread().sleep(8);
                 repaint();
              }
           }catch(Exception e)
@@ -142,7 +148,7 @@ public void writetoSaveFile(){
           }
         }
 
-         public  void paint(Graphics g){
+        public  void paint(Graphics g){
 	  
 		  Graphics2D  twoDgraph= (Graphics2D)g;
 		
@@ -193,7 +199,7 @@ public void writetoSaveFile(){
               c.drawChar(g2d);
               displayChars.get(1).drawChar(g2d);
               //this will display all of them
-              //g2d.drawString("Range:" + c.getRange(), c.getX(), c.getY() - 10);
+              g2d.drawString("Range:" + c.getRange(), c.getX(), c.getY() - 10);
           }
           for(Weapons w : mainChar.getWeapons()) {
             w.setX(w.getX() +5);
@@ -246,8 +252,8 @@ public void writetoSaveFile(){
       
         mainChar=displayChars.get(0);
         level="stats";
-       // displayChars.get(1).setX(getWidth() - displayChars.get(1).getWidth() - 20);
-        //displayChars.get(1).setY(mainChar.getY());
+       displayChars.get(1).setX(getWidth() - displayChars.get(1).getW() - 20);
+        displayChars.get(1).setY(50);
 
       }
     
@@ -300,8 +306,32 @@ public void writetoSaveFile(){
           shot.setX(mainChar.getX());
           shot.setY(mainChar.getY());
         
-          mainChar.getWeapons().add(shot);
+            if(e.getKeyCode() == KeyEvent.VK_E){
+          mainChar.setUp(false);
         }
+        if(e.getKeyCode() == KeyEvent.VK_S){
+          mainChar.setDown(false);
+        }
+          mainChar.getWeapons().add(shot);
+      
+
+        //Chef moves LEFT
+        if(e.getKeyCode() == KeyEvent.VK_LEFT){
+          displayChars.get(1).setX(displayChars.get(1).getX() - 5);
+        }
+        //Chef moves RIGHT
+        if(e.getKeyCode() == KeyEvent.VK_RIGHT){
+          displayChars.get(1).setX(displayChars.get(1).getX() + 5);
+        }
+        //Chef moves UP
+        if(e.getKeyCode() == KeyEvent.VK_UP){
+          displayChars.get(1).setY(displayChars.get(1).getY() - 5);
+        }
+        //Chef moves DOWN
+        if(e.getKeyCode() == KeyEvent.VK_DOWN){  
+          displayChars.get(1).setY(displayChars.get(1).getY() + 5);
+        } 
+      }
 
       
         //throw new UnsupportedOperationException("Unimplemented method 'keyPressed'");
@@ -318,6 +348,15 @@ public void writetoSaveFile(){
         if(e.getKeyCode() == KeyEvent.VK_D){
           mainChar.setLeft(false);
         }
-       
+       if(e.getKeyCode() == KeyEvent.VK_E){
+          mainChar.setUp(true);
+        }
+        if(e.getKeyCode() == KeyEvent.VK_S){
+          mainChar.setDown(true);
+        }
+
       }
-}
+    }   
+
+    
+

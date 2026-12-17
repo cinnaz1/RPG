@@ -11,7 +11,9 @@ public class Characters {
     private Weapons weapon;
     private ArrayList <Weapons> weapons = new ArrayList<Weapons>();
     private boolean left;
-   
+    private boolean up;
+    private boolean down;
+    private boolean right;
 
    
     public Characters() {
@@ -180,10 +182,39 @@ public class Characters {
             x-=1;
         else
             x+=1;
+
+        if(up)
+            y-=1;
+        else if(down)
+            y+=1;
+        
+        if(down)
+            y+=1;
+        else if(up)
+            y-=1;
+
     }
    
     public void setLeft(boolean left) {
         this.left = left;
+    }
+
+    public void setRight(boolean right) {
+        this.left = !right;
+    }
+    public void setUp(boolean up) {
+        this.up = up;
+
+        if(up){
+            this.down = false;
+        }
+    }
+    public void setDown(boolean down) {
+        this.down = down;
+
+        if(down){
+            this.up = false;
+        }
     }
 
     public Weapons getWeapon() {
