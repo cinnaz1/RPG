@@ -13,8 +13,8 @@ public class Enemies extends Characters{
     }
 
 
-    public Enemies(int x, int y, ImageIcon pic, int health, Weapons weap) {
-      super(x,y,pic, health, weap);
+    public Enemies(int x, int y, ImageIcon pic, int health, int speed, Weapons weap) {
+      super(x,y,pic, health,weap);
     }
 
 }

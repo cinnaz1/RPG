@@ -122,11 +122,22 @@ public void writetoSaveFile(){
         Characters hayden = new Hayden(325, 25);
         Characters gus = new Gus(425, 25);
         Characters strawberry = new strawberry(525, 25);
+        Characters warrior = new warrior(255, 25);
+        Characters muffinman = new Muffinman(625, 25);
+        Characters Scarecrow = new Scarecrow(725, 25);
+        Characters sasser = new Sasser(825, 25);
+        Characters charles = new Charles(925, 25);
+
         temp.add(snoopy);
         temp.add(chef);
         temp.add(hayden);
         temp.add(gus);
         temp.add(strawberry);
+        temp.add(warrior);
+        temp.add(muffinman);
+        temp.add(Scarecrow);
+        temp.add(sasser);
+        temp.add(charles);
         return temp;  
     }
     public void setupGame() {
@@ -182,11 +193,11 @@ public void writetoSaveFile(){
         private void drawStart(Graphics g2d){
                   g2d.drawImage(new ImageIcon("src\\Background.JPG").getImage(), 0, 0, getWidth(), getHeight(), this);
 
-          System.out.println("Drawing start");
+          // System.out.println("Drawing start");
           g2d.setColor(Color.WHITE);
           for(Characters c : (displayChars)) {
               c.drawChar(g2d);
-              displayChars.get(1).drawChar(g2d);
+              displayChars.get(2).drawChar(g2d);
               //this will display all of them
               g2d.drawString("Range:" + c.getRange(), c.getX(), c.getY() - 10);
           }
@@ -197,22 +208,22 @@ public void writetoSaveFile(){
           
           for(Characters c : (displayChars)) {
               c.drawChar(g2d);
-              displayChars.get(1).drawChar(g2d);
+              displayChars.get(2).drawChar(g2d);
               //this will display all of them
               g2d.drawString("Range:" + c.getRange(), c.getX(), c.getY() - 10);
           }
           for(Weapons w : mainChar.getWeapons()) {
             w.setX(w.getX() +5);
            // w.setY(w.getY() +5);
-
+          
             if(
-              w.getX() < displayChars.get(1).getX() + displayChars.get(1).getW() &&
-               w.getX() + w.getW() > displayChars.get(1).getX() &&
-               w.getY() < displayChars.get(1).getY() + displayChars.get(1).getH() &&
-               w.getY() + w.getH() > displayChars.get(1).getY()
+              w.getX() < displayChars.get(2).getX() + displayChars.get(2).getW() &&
+               w.getX() + w.getW() > displayChars.get(2).getX() &&
+               w.getY() < displayChars.get(2).getY() + displayChars.get(2).getH() &&
+               w.getY() + w.getH() > displayChars.get(2).getY()
             ){
-              displayChars.get(1).setHealth(
-                displayChars.get(1).getHealth() - w.getDamage());
+              displayChars.get(2).setHealth(
+                displayChars.get(2).getHealth() - w.getDamage());
               
                 w.setX(-1000);
                 w.setY(-1000);
@@ -221,13 +232,15 @@ public void writetoSaveFile(){
             }
           }
           mainChar.drawAllWeapons(g2d);
+          displayChars.get(2).drawAllWeapons(g2d);
 
           g2d.setColor(Color.WHITE);
           g2d.drawString("Range:" + mainChar.getRange(), 100, 100);
           g2d.drawString("Health:" + mainChar.getHealth(), 100, 120);
           g2d.drawString("Damage:" + mainChar.getRange(), 100, 140);
           g2d.drawString("Speed:" + mainChar.getSpeed(), 100, 160);
-         g2d.drawString("chef Health:" + displayChars.get(1).getHealth(), 100, 200);
+         g2d.drawString("Hayden Health:" + displayChars.get(3).getHealth(), 100, 200);
+         g2d.drawString("Hayden Health:" + displayChars.get(3).getHealth(), 100, 220);
           mainChar.move();
         }
     
@@ -252,8 +265,8 @@ public void writetoSaveFile(){
       
         mainChar=displayChars.get(0);
         level="stats";
-       displayChars.get(1).setX(getWidth() - displayChars.get(1).getW() - 20);
-        displayChars.get(1).setY(50);
+       displayChars.get(2).setX(getWidth() - displayChars.get(2).getW() - 20);
+        displayChars.get(2).setY(50);
 
       }
     
@@ -313,26 +326,45 @@ public void writetoSaveFile(){
           mainChar.setDown(false);
         }
           mainChar.getWeapons().add(shot);
-      
+        }
 
-        //Chef moves LEFT
+        //Hayden moves LEFT
         if(e.getKeyCode() == KeyEvent.VK_LEFT){
-          displayChars.get(1).setX(displayChars.get(1).getX() - 5);
+          displayChars.get(2).setX(displayChars.get(2).getX() - 5);
+          System.out.println("Hayden X: " + displayChars.get(2).getX());
         }
-        //Chef moves RIGHT
+        //Hayden moves RIGHT
         if(e.getKeyCode() == KeyEvent.VK_RIGHT){
-          displayChars.get(1).setX(displayChars.get(1).getX() + 5);
+          displayChars.get(2).setX(displayChars.get(2).getX() + 5);
+          System.out.println("Hayden X: " + displayChars.get(2).getX());
         }
-        //Chef moves UP
+        //Hayden moves UP
         if(e.getKeyCode() == KeyEvent.VK_UP){
-          displayChars.get(1).setY(displayChars.get(1).getY() - 5);
+          displayChars.get(2).setY(displayChars.get(2).getY() - 5);
+          System.out.println("Hayden Y: " + displayChars.get(2).getY());
         }
-        //Chef moves DOWN
+        //Hayden moves DOWN
         if(e.getKeyCode() == KeyEvent.VK_DOWN){  
-          displayChars.get(1).setY(displayChars.get(1).getY() + 5);
-        } 
-      }
+          displayChars.get(2).setY(displayChars.get(2).getY() + 5);
+          System.out.println("Hayden Y: " + displayChars.get(2).getY());
+        }
 
+        
+
+        //Hayden shoots with SPACEBAR
+        if (e.getKeyCode() == KeyEvent.VK_SPACE){
+         
+          Bow shot = new Bow(10,5, new ImageIcon("bin\\bow.jpg"));
+           displayChars.get(2).getX();
+          displayChars.get(2).getY();
+
+          shot.setX(displayChars.get(2).getX());
+          shot.setY(displayChars.get(2).getY());
+          
+        
+          
+          displayChars.get(2).getWeapons().add(shot);
+        }
       
         //throw new UnsupportedOperationException("Unimplemented method 'keyPressed'");
       }

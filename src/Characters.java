@@ -88,7 +88,7 @@ public class Characters {
     public void drawChar(Graphics g2d){
         g2d.drawImage(pic.getImage(), x, y, w, h,null);
         //g2d.drawImage(weapon.getPic().getImage(), weapon.getX(), weapon.getY(), weapon.getW(), weapon.getH(), null);
-        System.out.println("drawing weapon at " + weapon.getX() + " " + weapon.getY() + "weapon name: " + weapon.toString());
+        // System.out.println("drawing weapon at " + weapon.getX() + " " + weapon.getY() + "weapon name: " + weapon.toString());
     }
 
     private void setArrayList(Weapons w){
