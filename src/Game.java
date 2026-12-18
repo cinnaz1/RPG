@@ -214,7 +214,7 @@ public void writetoSaveFile(){
           }
           for(Weapons w : mainChar.getWeapons()) {
             w.setX(w.getX() +5);
-           // w.setY(w.getY() +5);
+           // w.setY(w.getY() - 5);
           
             if(
               w.getX() < displayChars.get(2).getX() + displayChars.get(2).getW() &&
@@ -230,7 +230,14 @@ public void writetoSaveFile(){
 
 
             }
-          }
+
+            //haydens bow moves towards snoopy
+            for(Weapons M : displayChars.get(2).getWeapons()) {
+              M.setX(M.getX() -5);
+             M.setY(M.getY() -5);
+             
+            }
+        
           mainChar.drawAllWeapons(g2d);
           displayChars.get(2).drawAllWeapons(g2d);
 
@@ -242,6 +249,7 @@ public void writetoSaveFile(){
          g2d.drawString("Hayden Health:" + displayChars.get(3).getHealth(), 100, 200);
          g2d.drawString("Hayden Health:" + displayChars.get(3).getHealth(), 100, 220);
           mainChar.move();
+        }
         }
     
       @Override
@@ -352,7 +360,7 @@ public void writetoSaveFile(){
         
 
         //Hayden shoots with SPACEBAR
-        if (e.getKeyCode() == KeyEvent.VK_SPACE){
+        if (e.getKeyCode() == KeyEvent.VK_M){
          
           Bow shot = new Bow(10,5, new ImageIcon("bin\\bow.jpg"));
            displayChars.get(2).getX();

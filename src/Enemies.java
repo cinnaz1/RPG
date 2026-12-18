@@ -15,6 +15,7 @@ public class Enemies extends Characters{
 
     public Enemies(int x, int y, ImageIcon pic, int health, int speed, Weapons weap) {
       super(x,y,pic, health,weap);
+      setSpeed(speed);
     }
 
 }

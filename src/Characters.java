@@ -68,7 +68,8 @@ public class Characters {
         this.health = health;
         this.defense = defense;
         this.speed = speed;
-        this.weapon = new Weapons(10, 5, new ImageIcon("bin\\chocolatecakie.png"));
+        //this.weapon = new Weapons(10, 5, new ImageIcon("bin\\chocolatecakie.png"));
+        this.weapon = weapon;
     }
         public Characters(int x, int y,ImageIcon pic, int health, Weapons weapon) {
         this.x = x;
@@ -182,6 +183,8 @@ public class Characters {
             x-=1;
         else
             x+=1;
+
+
 
         if(up)
             y-=1;
